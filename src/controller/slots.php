@@ -46,25 +46,28 @@ public function __construct($event, $timeSlot, $guest) {
 }  
 }
 
-$app->get('/api/slots', function (Request $request, Response $response, array $args) {
+$app->get('/calendar/api/slots', function (Request $request, Response $response, array $args) {
 
     $params = $request->getQueryParams();
     $date = new DateTime($params['date']) ?? new DateTime();
 
     $bookedEvents = fetchBookedEvents($date);
+    
+    
+    $date->setTime(15, 0, 0);
 
     $timeSlots = [
-        new TimeSlot("08:00", "09:00", true),
-        new TimeSlot("09:00", "10:00", true),
-        new TimeSlot("10:00", "11:00", true),
-        new TimeSlot("14:00", "15:00", true),
-        new TimeSlot("15:00", "16:00", true),
-        new TimeSlot("16:00", "17:00", true),
+        new TimeSlot( date_format(new DateTime(date_format($date, 'Y-m-d') . '08:00'), "Y-m-d H:i"), date_format(new DateTime(date_format($date, 'Y-m-d') . '09:00'), "Y-m-d H:i"), true),
+        new TimeSlot( date_format(new DateTime(date_format($date, 'Y-m-d') . '09:00'), "Y-m-d H:i"), date_format(new DateTime(date_format($date, 'Y-m-d') . '10:00'), "Y-m-d H:i"), true),
+        new TimeSlot( date_format(new DateTime(date_format($date, 'Y-m-d') . '10:00'), "Y-m-d H:i"), date_format(new DateTime(date_format($date, 'Y-m-d') . '11:00'), "Y-m-d H:i"), true),
+        new TimeSlot( date_format(new DateTime(date_format($date, 'Y-m-d') . '14:00'), "Y-m-d H:i"), date_format(new DateTime(date_format($date, 'Y-m-d') . '15:00'), "Y-m-d H:i"), true),
+        new TimeSlot( date_format(new DateTime(date_format($date, 'Y-m-d') . '15:00'), "Y-m-d H:i"), date_format(new DateTime(date_format($date, 'Y-m-d') . '16:00'), "Y-m-d H:i"), true),
+        new TimeSlot( date_format(new DateTime(date_format($date, 'Y-m-d') . '16:00'), "Y-m-d H:i"), date_format(new DateTime(date_format($date, 'Y-m-d') . '17:00'), "Y-m-d H:i"), true),
     ];
 
     foreach ($timeSlots as $slot) {
         foreach ($bookedEvents as $bookedEvent) {
-            if ($slot->startTime === (new DateTime($bookedEvent->timeSlot->startTime))->format('H:i')) {
+            if ($slot->startTime === (new DateTime($bookedEvent->timeSlot->startTime))->format('Y-m-d H:i')) {
                 $slot->available = false;
             }
         }
