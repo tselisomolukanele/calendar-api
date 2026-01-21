@@ -1,0 +1,7 @@
+{
+    "require": {
+        "slim/slim": "3.*",
+        "monolog/monolog": "^3.9",
+        "propel/propel": "~2.0@beta"
+    }
+}
