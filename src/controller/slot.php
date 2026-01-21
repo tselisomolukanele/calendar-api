@@ -1,56 +1,9 @@
 <?php
 
 require_once('../../vendor/autoload.php');
-require_once('../helper/setup-server.php');
 
 use \Psr\Http\Message\ServerRequestInterface as Request;
 use \Psr\Http\Message\ResponseInterface as Response;
-
-class TimeSlot
-{
-    public $startTime;
-    public $endTime;
-    public $available;
-
-    public function __construct($startTime, $endTime, $available)
-    {
-        $this->startTime = $startTime;
-        $this->endTime = $endTime;
-        $this->available = $available;
-    }
-}
-
-class Event
-{
-    public $title;
-    public $duration;
-    public $host;
-    public $location;
-    public $notes;
-
-    public function __construct($title, $duration, $host, $location, $notes)
-    {
-        $this->title = $title;
-        $this->duration = $duration;
-        $this->host = $host;
-        $this->location = $location;
-        $this->notes = $notes;
-    }
-}
-
-class BookedEvent
-{
-    public $event;
-    public $timeSlot;
-    public $guest;
-
-    public function __construct($event, $timeSlot, $guest)
-    {
-        $this->event = $event;
-        $this->timeSlot = $timeSlot;
-        $this->guest = $guest;
-    }
-}
 
 $app->get('/calendar/api/slots', function (Request $request, Response $response, array $args) {
 
@@ -122,11 +75,12 @@ function fetchBookedEvents($date)
     while ($row = pg_fetch_assoc($result)) {
         $bookedEvents[] = new BookedEvent(
             new Event(
-                $row['title'],
-                intval($row['duration']),
-                $row['host'],
-                $row['location'],
-                $row['notes']
+                id: $row["event_id"],
+                title: $row['title'],
+                duration: intval($row['duration']),
+                host: $row['host'],
+                location: $row['location'],
+                notes: $row['notes']
             ),
             new TimeSlot(
                 $row['start_time'],

@@ -1,7 +1,6 @@
 <?php
 
 require_once('../../vendor/autoload.php');
-require_once('../helper/setup-server.php');
 
 use \Psr\Http\Message\ServerRequestInterface as Request;
 use \Psr\Http\Message\ResponseInterface as Response;
@@ -56,7 +55,7 @@ function saveBookedEvent($bookedEvent)
         die("Error: Unable to connect to the database.\n");
     }
 
-    $sql = "insert into booked_event (id, event_id, start_time, guest) select max(id) + 1, $1, $2, $3 from booked_event";
+    $sql = "insert into booked_event (id, event_id, start_time, guest) select coalesce(max(id), 0) + 1, $1, $2, $3 from booked_event";
 
     // Execute query with parameters
     $result = pg_query_params($conn, $sql, [$bookedEvent['event_id'], $bookedEvent['start_time'], $bookedEvent['guest']]);
