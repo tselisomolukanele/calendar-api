@@ -11,7 +11,7 @@ $app->get('/calendar/api/slots', function (Request $request, Response $response,
     $date = new DateTime($params['date']) ?? new DateTime();
 
     $bookedEvents = fetchBookedEvents($date);
-
+    
 
     $date->setTime(15, 0, 0);
 
